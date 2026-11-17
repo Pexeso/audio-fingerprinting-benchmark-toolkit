@@ -233,7 +233,7 @@ The applied audio modifications include:
 First, a CSV file with the list of reference audio files must be prepared.
 
 When using [FMA dataset](https://github.com/mdeff/fma), use the script `generate_track_list_from_fma_dataset.py`.
-- The option `--fma-path=PATH` specifies the location of the fMA dataset audio files. It is a path to the `fma_full` or `fma_large` directory.
+- The option `--fma-path=PATH` specifies the location of the FMA dataset audio files. It is a path to the `fma_full` or `fma_large` directory.
 - The first argument is the path to the `fma_metadata/raw_tracks.csv` file from the FMA metadata.
 - The second argument is the output file name.
 
