@@ -65,7 +65,7 @@ def main():
             track_duration = get_track_duration(track_file)
             if not track_duration:
                 continue
-            if track_duration < 10:
+            if track_duration < 15 or track_duration > 15 * 60:
                 continue
             row['track_duration'] = track_duration
 
