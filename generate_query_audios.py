@@ -312,7 +312,7 @@ class QueryGenerator:
 
             # reverb
             elif modification[FIELD_MODIFICATION_NAME] == MODIFICATION_NAME_REVERB:
-                audio_filter += ',ladspa=file=tap_reverb:tap_reverb'
+                audio_filter += ',ladspa=file=tap_reverb:plugin=tap_reverb'
 
         # add noise
         if chunk[FIELD_CHUNK_NOISE]:
