@@ -39,6 +39,24 @@ and the segment-level evaluation for matchers that report also the matching rang
 The following datasets of various sizes were generated from [FMA dataset](https://github.com/mdeff/fma) using the audios with permissive licenses.
 The provided datasets contain reference and query audio files created using artificially applied audio modifications and distortions.
 
+#### Version 2 - 2026-11-27
+
+More matching references were filtered out. Regenerated with new seeds.
+
+| Size   | Difficulty | File                                                                                                                                          | Size    | Query chunks | Query audios | Reference audios |
+| ------ | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------: | -----------: | -----------: | ---------------: |
+| small  | easy       | [pexafb_easy_small_v2.zip](https://pexafbtpublic.blob.core.windows.net/audio-fingerprinting-benchmark-toolkit/pexafb_easy_small_v2.zip)       | 642 MiB |          102 |           24 |              102 |
+| small  | medium     | [pexafb_medium_small_v2.zip](https://pexafbtpublic.blob.core.windows.net/audio-fingerprinting-benchmark-toolkit/pexafb_medium_small_v2.zip)   | 703 MiB |          102 |           24 |              102 |
+| small  | hard       | [pexafb_hard_small_v2.zip](https://pexafbtpublic.blob.core.windows.net/audio-fingerprinting-benchmark-toolkit/pexafb_hard_small_v2.zip)       | 774 MiB |          100 |           25 |              100 |
+| medium | easy       | [pexafb_easy_medium_v2.zip](https://pexafbtpublic.blob.core.windows.net/audio-fingerprinting-benchmark-toolkit/pexafb_easy_medium_v2.zip)     | 6.6 GiB |         1002 |          219 |              954 |
+| medium | medium     | [pexafb_medium_medium_v2.zip](https://pexafbtpublic.blob.core.windows.net/audio-fingerprinting-benchmark-toolkit/pexafb_medium_medium_v2.zip) | 6.5 GiB |         1002 |          212 |              949 |
+| medium | hard       | [pexafb_hard_medium_v2.zip](https://pexafbtpublic.blob.core.windows.net/audio-fingerprinting-benchmark-toolkit/pexafb_hard_medium_v2.zip)     | 6.6 GiB |         1000 |          215 |              955 |
+| large  | easy       | [pexafb_easy_large_v2.zip](https://pexafbtpublic.blob.core.windows.net/audio-fingerprinting-benchmark-toolkit/pexafb_easy_large_v2.zip)       |  63 GiB |        20000 |         4404 |             8669 |
+| large  | medium     | [pexafb_medium_large_v2.zip](https://pexafbtpublic.blob.core.windows.net/audio-fingerprinting-benchmark-toolkit/pexafb_medium_large_v2.zip)   |  62 GiB |        20000 |         4407 |             8665 |
+| large  | hard       | [pexafb_hard_large_v2.zip](https://pexafbtpublic.blob.core.windows.net/audio-fingerprinting-benchmark-toolkit/pexafb_hard_large_v2.zip)       |  62 GiB |        20002 |         4440 |             8677 |
+
+#### Version 1 - 2023-04-12
+
 | Size   | Difficulty | File                                                                                                                                    | Size    | Query chunks | Query audios | Reference audios |
 | ------ | ---------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------: | -----------: | -----------: | ---------------: |
 | small  | easy       | [pexafb_easy_small.zip](https://pexafbtpublic.blob.core.windows.net/audio-fingerprinting-benchmark-toolkit/pexafb_easy_small.zip)       | 657 MiB |          100 |           22 |               99 |
@@ -50,6 +68,8 @@ The provided datasets contain reference and query audio files created using arti
 | large  | easy       | [pexafb_easy_large.zip](https://pexafbtpublic.blob.core.windows.net/audio-fingerprinting-benchmark-toolkit/pexafb_easy_large.zip)       |  69 GiB |        20000 |         4491 |             9004 |
 | large  | medium     | [pexafb_medium_large.zip](https://pexafbtpublic.blob.core.windows.net/audio-fingerprinting-benchmark-toolkit/pexafb_medium_large.zip)   |  69 GiB |        20000 |         4360 |             8998 |
 | large  | hard       | [pexafb_hard_large.zip](https://pexafbtpublic.blob.core.windows.net/audio-fingerprinting-benchmark-toolkit/pexafb_hard_large.zip)       |  69 GiB |        20000 |         4400 |             9044 |
+
+#### Notes
 
 The contents of each of these archives:
 - `fma_tracks.csv` - FMA tracks with suitable licenses, the reference audios were randomly chosen from them
@@ -233,7 +253,7 @@ The applied audio modifications include:
 First, a CSV file with the list of reference audio files must be prepared.
 
 When using [FMA dataset](https://github.com/mdeff/fma), use the script `generate_track_list_from_fma_dataset.py`.
-- The option `--fma-path=PATH` specifies the location of the fMA dataset audio files. It is a path to the `fma_full` or `fma_large` directory.
+- The option `--fma-path=PATH` specifies the location of the FMA dataset audio files. It is a path to the `fma_full` or `fma_large` directory.
 - The first argument is the path to the `fma_metadata/raw_tracks.csv` file from the FMA metadata.
 - The second argument is the output file name.
 

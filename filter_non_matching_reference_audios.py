@@ -17,6 +17,10 @@ import sys
 
 from fields import *
 
+# When removing matching reference audios, prefer removing too short or too long audios,
+# i.e. prefer keeping the audio whose duration is closest to the following value
+PREFERRED_TRACK_DURATION = 200
+
 
 def get_parser():
     """
@@ -57,33 +61,37 @@ def load_matches(fn):
         for each reference ID)
     """
     matches = collections.defaultdict(set)
-    counts = collections.Counter()
 
     with open(fn, 'r') as fr:
         reader = csv.DictReader(fr)
         for row in reader:
             reference_id = row[FIELD_ANNOTATION_REFERENCE_ID]
             query_id = row[FIELD_ANNOTATION_QUERY_ID]
-            matches[reference_id].add(query_id)
-            matches[query_id].add(reference_id)
+            if reference_id != query_id:  # ignore self-matches
+                matches[reference_id].add(query_id)
+                matches[query_id].add(reference_id)
 
-    for reference_id in matches:
-        counts[reference_id] = len(matches[reference_id])
-
-    return matches, counts
+    return matches
 
 
-def remove_matches(tracks, matches, counts):
+def remove_matches(tracks, matches):
     """
     Remove the matching tracks from the track list.
     """
+    counts = collections.Counter()
+
+    for reference_id in matches:
+        # prefer tracks that have duration closer to PREFERRED_TRACK_DURATION
+        penalization = abs(float(tracks[reference_id][FIELD_TRACK_DURATION]) - PREFERRED_TRACK_DURATION)
+        counts[reference_id] = [len(matches[reference_id]), penalization]
+
     while counts:
         # select the track with the most matches
         reference_id, count = counts.most_common(1)[0]
 
         # remove the selected track from its matches
         for query_id in matches[reference_id]:
-            counts[query_id] -= 1
+            counts[query_id][0] -= 1
             matches[query_id].remove(reference_id)
             if not matches[query_id]:
                 del matches[query_id]
@@ -102,9 +110,9 @@ def main():
 
     # load the data
     tracks = load_track_list(args.input)
-    matches, counts = load_matches(args.matches)
+    matches = load_matches(args.matches)
 
-    remove_matches(tracks, matches, counts)
+    remove_matches(tracks, matches)
 
     # write the output file
     if tracks:
