@@ -7,7 +7,7 @@
 
 set -eu
 
-SCRIPTS=$(cd ${0%/*} ; pwd)
+SCRIPTS=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
 # Generate Audio Benchmark
 # @param name name of the Audio Benchmark
