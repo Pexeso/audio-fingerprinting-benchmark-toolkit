@@ -74,7 +74,8 @@ def symlink_reference_audios(references, tracks, reference_dir):
         dir_name = os.path.dirname(track_file)
         subdir_name = os.path.basename(dir_name)
 
-        use_subdir = subdir_name.isnumeric()
+        # flatten directory structure
+        use_subdir = False # subdir_name.isnumeric()
 
         if use_subdir:
             target_dir = os.path.join(reference_dir, subdir_name)
