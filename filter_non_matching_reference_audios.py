@@ -17,6 +17,8 @@ import sys
 
 from fields import *
 
+# When removing matching reference audios, prefer removing too short or too long audios,
+# i.e. prefer keeping the audio whose duration is closest to the following value,
 PREFERRED_TRACK_DURATION = 200
 
 
