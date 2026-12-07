@@ -637,6 +637,12 @@ class LengthSegmentEvaluator(BaseEvaluator):
             overlap_reference_length = get_interval_length(overlap_reference_union)
             overlap_query_only_length = round_towards_target(get_interval_length(overlap_query_only_union) * tempo,
                                                              match_reference_length)
+            if match_reference_length > match_query_length:
+                # The match in the reference and the query may not start at the same position inside a second.
+                # So allow a 1-second difference, counted to Unknown Positives and not False Positives
+                # by adjusting the following value
+                overlap_query_only_length += 1
+
             overlap_length = max(overlap_reference_length, overlap_query_only_length)
 
             # Unknown Positives = absolute difference of the full overlap in the reference and the partial overlap
